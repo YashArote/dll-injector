@@ -573,10 +573,8 @@ bool FlutterWindow::OnCreate()
 
                     while (true)
                     {
-                        // Wait for the DLL to process
-                        Sleep(500); // Adjust sleep time as needed
+                        Sleep(500); 
                         std::cout << "iterating in while loop..." << pSharedData->result << std::endl;
-                        // Check the result
                         if (strcmp(pSharedData->result, "wait") == 0)
                         {
                             std::cout << "its wait";
@@ -633,10 +631,7 @@ bool FlutterWindow::OnCreate()
                     {
                         strcpy_s(pSharedData->eventName, "1");
                     }
-                    else if (eventName == "3")
-                    {
-                        strcpy_s(pSharedData->eventName, "3");
-                    }
+                   
                     // Signal the event
                     HANDLE hEvent = OpenEventA(EVENT_MODIFY_STATE, FALSE, EVENT_NAME);
                     if (hEvent == NULL)
